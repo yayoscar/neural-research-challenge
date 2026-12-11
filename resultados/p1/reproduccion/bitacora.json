@@ -1,0 +1,57 @@
+{
+  "source": "data/data.csv",
+  "sha256_normalized_csv": "4b15c8e0b1fc9ea1e7994caaff47db72c07e0049bf9e47758aa53c2fc7fd6376",
+  "sha256_matches_registered": true,
+  "n_train": 2654,
+  "n_validation": 885,
+  "n_test_reserved": 885,
+  "prevalence_validation": 0.32090395480225986,
+  "features": [
+    "Application order",
+    "Previous qualification (grade)",
+    "Admission grade",
+    "Course",
+    "Previous qualification",
+    "Daytime/evening attendance",
+    "Application mode"
+  ],
+  "seeds": [
+    17,
+    23,
+    41,
+    59,
+    71
+  ],
+  "split_seed": 2026,
+  "threshold": 0.5,
+  "std_convention": "ddof=1 (muestral)",
+  "python": "3.13.18",
+  "sklearn": "1.8.0",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "matplotlib": "3.10.8",
+  "platform": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39",
+  "smoke": false,
+  "split_check": {
+    "original_partitions": null,
+    "membership_matches_original": null,
+    "note": "Sin archivo de particiones de referencia: particiones generadas con las dos llamadas a train_test_split del notebook (semilla 2026)."
+  },
+  "convergence_warnings": {
+    "17": [
+      "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+    ],
+    "23": [
+      "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+    ],
+    "41": [
+      "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+    ],
+    "59": [
+      "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+    ],
+    "71": [
+      "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+    ]
+  }
+}

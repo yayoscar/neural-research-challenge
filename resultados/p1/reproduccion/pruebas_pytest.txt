@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/work/venv-bit/bin/python
+rootdir: /home/user/work/neural-research-challenge
+plugins: platformdirs-4.14.10, anyio-4.16.0
+collecting ... collected 15 items
+
+tests/test_integridad.py::test_tamano_y_esquema PASSED                   [  6%]
+tests/test_integridad.py::test_hash_sha256_normalizado PASSED            [ 13%]
+tests/test_integridad.py::test_particiones_tamanos_disjuntas_exhaustivas PASSED [ 20%]
+tests/test_integridad.py::test_estratificacion_por_tres_etiquetas PASSED [ 26%]
+tests/test_integridad.py::test_correspondencia_exacta_con_particiones_congeladas PASSED [ 33%]
+tests/test_integridad.py::test_discrepancia_de_particiones_detiene_el_entrenamiento PASSED [ 40%]
+tests/test_integridad.py::test_ajuste_solo_entrenamiento_y_prediccion_solo_validacion PASSED [ 46%]
+tests/test_integridad.py::test_preprocesamiento_ajustado_solo_con_entrenamiento PASSED [ 53%]
+tests/test_integridad.py::test_configuracion_del_protocolo PASSED        [ 60%]
+tests/test_integridad.py::test_el_codigo_no_puntua_la_prueba_reservada PASSED [ 66%]
+tests/test_integridad.py::test_predicciones_corresponden_a_validacion PASSED [ 73%]
+tests/test_integridad.py::test_ids_y_etiquetas_coinciden_con_el_dataset PASSED [ 80%]
+tests/test_integridad.py::test_umbral_y_recalculo_de_metricas PASSED     [ 86%]
+tests/test_integridad.py::test_consistencia_de_validacion_csv PASSED     [ 93%]
+tests/test_integridad.py::test_notebook_se_ejecuta_de_inicio_a_fin PASSED [100%]
+
+============================= 15 passed in 12.70s ==============================
