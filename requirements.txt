@@ -1,0 +1,15 @@
+# DSC409 P1 — dependencias verificadas (Python 3.13.18, Linux x86_64, solo CPU).
+# Las cuatro bibliotecas científicas coinciden con la bitácora de la ejecución
+# original declarada por el equipo (NumPy 2.4.6, pandas 2.2.3, scikit-learn 1.8.0);
+# el notebook original fijaba NumPy 2.3.5 (ver documentacion/bitacora_tecnica.md).
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.8.0
+scipy==1.18.1
+matplotlib==3.10.8
+# Ejecución del notebook y pruebas
+jupyter==1.1.1
+ipykernel==7.4.0
+nbclient==0.11.0
+nbformat==5.11.1
+pytest==9.2.0

@@ -1,0 +1,38 @@
+# Entornos y cachés
+.venv/
+venv*/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+
+# Credenciales y configuración local
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+token*.json
+
+# Datos: el CSV de UCI 697 no se redistribuye (ver data/README.md)
+data/*
+!data/README.md
+*.csv.gz
+
+# Salidas de ejecuciones nuevas (la evidencia versionada está en resultados/p1/reproduccion)
+resultados/p1/nueva_ejecucion/
+resultados/**/*.zip
+*.zip
+
+# Insumos locales no publicados (PDF del protocolo, copias de trazabilidad)
+insumos/
+*.pdf
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
