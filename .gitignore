@@ -24,6 +24,9 @@ data/*
 
 # Salidas de ejecuciones nuevas (la evidencia versionada está en resultados/p1/reproduccion)
 resultados/p1/nueva_ejecucion/
+resultados/p2/nueva_ejecucion/
+# Resultados provisionales (dataset con hash distinto): nunca se versionan como evidencia
+resultados/p2/provisional/
 resultados/**/*.zip
 *.zip
 

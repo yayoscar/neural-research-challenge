@@ -1,12 +1,15 @@
-# DSC409 P1 — dependencias verificadas (Python 3.13.18, Linux x86_64, solo CPU).
-# Las cuatro bibliotecas científicas coinciden con la bitácora de la ejecución
-# original declarada por el equipo (NumPy 2.4.6, pandas 2.2.3, scikit-learn 1.8.0);
-# el notebook original fijaba NumPy 2.3.5 (ver documentacion/bitacora_tecnica.md).
+# DSC409 P1 y P2 — dependencias verificadas (Python 3.13.18, Linux x86_64, solo CPU).
+# P1: las bibliotecas científicas coinciden con la bitácora de la ejecución del equipo
+# en Colab (NumPy 2.4.6, pandas 2.2.3, scikit-learn 1.8.0). El notebook original de
+# P1 fijaba NumPy 2.3.5; se conserva 2.4.6 porque es la versión registrada en la
+# bitácora de Colab y en el paquete recibido para P2 (ver documentacion/p2/informe_reproducibilidad.md).
+# P2 usa además SciPy (distancias entre centros RBF) y threadpoolctl (un hilo por corrida).
 numpy==2.4.6
 pandas==2.2.3
 scikit-learn==1.8.0
 scipy==1.18.1
 matplotlib==3.10.8
+threadpoolctl==3.8.0
 # Ejecución del notebook y pruebas
 jupyter==1.1.1
 ipykernel==7.4.0
