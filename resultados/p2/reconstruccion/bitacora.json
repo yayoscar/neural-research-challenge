@@ -1,0 +1,119 @@
+{
+  "actividad": "DSC409 P2",
+  "version": "2.1-rc1",
+  "origen": "Reconstrucción generada con asistencia de IA el 2026-12-18 a partir del manuscrito P2 v2.1 y del código de P1. No es la ejecución original del equipo en Google Colab, cuyos archivos no se conservaron.",
+  "provisional": false,
+  "fecha_utc": "2026-12-18T19:31:34+00:00",
+  "source": "data/data.csv",
+  "sha256_normalized_csv": "4b15c8e0b1fc9ea1e7994caaff47db72c07e0049bf9e47758aa53c2fc7fd6376",
+  "sha256_matches_registered": true,
+  "n_train": 2654,
+  "n_validation": 885,
+  "n_test_reserved": 885,
+  "prevalence_validation": 0.32090395480225986,
+  "positives_validation": 284,
+  "features": [
+    "Application order",
+    "Previous qualification (grade)",
+    "Admission grade",
+    "Course",
+    "Previous qualification",
+    "Daytime/evening attendance",
+    "Application mode"
+  ],
+  "modelos": [
+    "Lineal",
+    "MLP16",
+    "RBF16"
+  ],
+  "seeds": [
+    17,
+    23,
+    41,
+    59,
+    71
+  ],
+  "split_seed": 2026,
+  "threshold": 0.5,
+  "mlp_params": {
+    "activation": "tanh",
+    "solver": "adam",
+    "alpha": 0.001,
+    "batch_size": 64,
+    "learning_rate_init": 0.001,
+    "max_iter": 300,
+    "tol": 1e-05,
+    "n_iter_no_change": 20,
+    "early_stopping": false
+  },
+  "n_ocultas": 16,
+  "n_centros": 16,
+  "kmeans_params": {
+    "n_init": 10,
+    "max_iter": 300
+  },
+  "rbf_sigma": "mediana de distancias positivas entre pares de centros",
+  "hilos_ajuste": 1,
+  "std_convention": "ddof=1 (muestral)",
+  "python": "3.13.18",
+  "sklearn": "1.8.0",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "scipy": "1.18.1",
+  "threadpoolctl": "3.8.0",
+  "platform": "Linux-6.18.44-fc-v2836-x86_64-with-glibc2.39",
+  "split_check": {
+    "original_partitions": "/home/claude/neural-research-challenge/resultados/p1/particiones_congeladas.csv",
+    "membership_matches_original": true,
+    "rows_compared": 4424
+  },
+  "convergence_warnings": {
+    "Lineal-17": [
+      "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+    ],
+    "Lineal-23": [
+      "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+    ],
+    "Lineal-41": [
+      "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+    ],
+    "Lineal-59": [
+      "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+    ],
+    "Lineal-71": [
+      "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+    ],
+    "MLP16-17": [
+      "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+    ],
+    "MLP16-23": [
+      "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+    ],
+    "MLP16-41": [
+      "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+    ],
+    "MLP16-59": [
+      "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+    ],
+    "MLP16-71": [
+      "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+    ],
+    "RBF16-17": [
+      "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+    ],
+    "RBF16-23": [
+      "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+    ],
+    "RBF16-41": [
+      "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+    ],
+    "RBF16-59": [
+      "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+    ],
+    "RBF16-71": [
+      "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+    ]
+  },
+  "prueba_reservada": "sin ajuste, sin predicción y sin evaluación",
+  "modelos_serializados": false
+}

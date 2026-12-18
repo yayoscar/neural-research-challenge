@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- <venv>/bin/python
+cachedir: .pytest_cache
+rootdir: <repositorio>
+plugins: platformdirs-4.16.0, anyio-4.16.0
+collecting ... collected 26 items
+
+tests/test_integridad.py::test_tamano_y_esquema PASSED                   [  3%]
+tests/test_integridad.py::test_hash_sha256_normalizado PASSED            [  7%]
+tests/test_integridad.py::test_particiones_tamanos_disjuntas_exhaustivas PASSED [ 11%]
+tests/test_integridad.py::test_estratificacion_por_tres_etiquetas PASSED [ 15%]
+tests/test_integridad.py::test_correspondencia_exacta_con_particiones_congeladas PASSED [ 19%]
+tests/test_integridad.py::test_discrepancia_de_particiones_detiene_el_entrenamiento PASSED [ 23%]
+tests/test_integridad.py::test_ajuste_solo_entrenamiento_y_prediccion_solo_validacion PASSED [ 26%]
+tests/test_integridad.py::test_preprocesamiento_ajustado_solo_con_entrenamiento PASSED [ 30%]
+tests/test_integridad.py::test_configuracion_del_protocolo PASSED        [ 34%]
+tests/test_integridad.py::test_el_codigo_no_puntua_la_prueba_reservada PASSED [ 38%]
+tests/test_integridad.py::test_predicciones_corresponden_a_validacion PASSED [ 42%]
+tests/test_integridad.py::test_ids_y_etiquetas_coinciden_con_el_dataset PASSED [ 46%]
+tests/test_integridad.py::test_umbral_y_recalculo_de_metricas PASSED     [ 50%]
+tests/test_integridad.py::test_consistencia_de_validacion_csv PASSED     [ 53%]
+tests/test_integridad.py::test_notebook_se_ejecuta_de_inicio_a_fin PASSED [ 57%]
+tests/test_p2.py::test_configuracion_fija_de_p2 PASSED                   [ 61%]
+tests/test_p2.py::test_p1_intacto_lineal_es_el_pipeline_de_p1 PASSED     [ 65%]
+tests/test_p2.py::test_notebook_p2_no_permite_practica_provisional_por_defecto PASSED [ 69%]
+tests/test_p2.py::test_el_codigo_p2_no_deserializa_modelos_ni_puntua_la_prueba PASSED [ 73%]
+tests/test_p2.py::test_hash_distinto_detiene_la_ejecucion PASSED         [ 76%]
+tests/test_p2.py::test_no_se_escribe_en_originales_ni_sobre_la_evidencia PASSED [ 80%]
+tests/test_p2.py::test_parametros_y_ajuste_solo_en_entrenamiento PASSED  [ 84%]
+tests/test_p2.py::test_evidencia_quince_corridas_sin_prueba_reservada PASSED [ 88%]
+tests/test_p2.py::test_auditoria_de_la_evidencia_aprobada PASSED         [ 92%]
+tests/test_p2.py::test_poc_coincide_con_la_evidencia PASSED              [ 96%]
+tests/test_p2.py::test_notebook_p2_se_ejecuta_y_reproduce_la_evidencia PASSED [100%]
+
+============================= 26 passed in 38.11s ==============================

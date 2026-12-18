@@ -1,0 +1,172 @@
+{
+  "evidencia": "resultados/p2/reproduccion",
+  "fecha_utc": "2026-12-18T19:34:03+00:00",
+  "aprobada": true,
+  "pruebas": [
+    {
+      "prueba": "archivos_presentes",
+      "aprobada": true,
+      "faltantes": []
+    },
+    {
+      "prueba": "sin_modelos_serializados",
+      "aprobada": true,
+      "archivos": []
+    },
+    {
+      "prueba": "hash_registrado_coincide",
+      "aprobada": true,
+      "registrado": "4b15c8e0b1fc9ea1e7994caaff47db72c07e0049bf9e47758aa53c2fc7fd6376",
+      "esperado": "4b15c8e0b1fc9ea1e7994caaff47db72c07e0049bf9e47758aa53c2fc7fd6376"
+    },
+    {
+      "prueba": "ejecucion_no_provisional",
+      "aprobada": true,
+      "provisional": false
+    },
+    {
+      "prueba": "hash_recalculado_coincide",
+      "aprobada": true,
+      "recalculado": "4b15c8e0b1fc9ea1e7994caaff47db72c07e0049bf9e47758aa53c2fc7fd6376"
+    },
+    {
+      "prueba": "registros_y_etiquetas",
+      "aprobada": true,
+      "registros": 4424,
+      "variables": 7
+    },
+    {
+      "prueba": "tamanos_particion",
+      "aprobada": true,
+      "tamanos": {
+        "train": 2654,
+        "test_reserved": 885,
+        "validation": 885
+      }
+    },
+    {
+      "prueba": "particiones_identicas_a_p1",
+      "aprobada": true,
+      "filas": 4424
+    },
+    {
+      "prueba": "particiones_reconstruidas_desde_datos",
+      "aprobada": true
+    },
+    {
+      "prueba": "quince_corridas",
+      "aprobada": true,
+      "corridas": 15
+    },
+    {
+      "prueba": "predicciones_13275",
+      "aprobada": true,
+      "filas": 13275
+    },
+    {
+      "prueba": "sin_predicciones_en_prueba_reservada",
+      "aprobada": true,
+      "filas_prueba": 0
+    },
+    {
+      "prueba": "sin_predicciones_en_entrenamiento",
+      "aprobada": true
+    },
+    {
+      "prueba": "predicciones_cubren_validacion",
+      "aprobada": true
+    },
+    {
+      "prueba": "mismo_orden_de_filas_en_las_15",
+      "aprobada": true
+    },
+    {
+      "prueba": "etiquetas_coherentes",
+      "aprobada": true,
+      "positivos": 284
+    },
+    {
+      "prueba": "umbral_05_coherente",
+      "aprobada": true
+    },
+    {
+      "prueba": "puntuaciones_en_0_1",
+      "aprobada": true
+    },
+    {
+      "prueba": "metricas_reproducidas_desde_predicciones",
+      "aprobada": true,
+      "max_abs_diff": 5.551115123125783e-17,
+      "tolerancia": 1e-12
+    },
+    {
+      "prueba": "matrices_de_confusion_consistentes",
+      "aprobada": true
+    },
+    {
+      "prueba": "registros_de_perdida_4500",
+      "aprobada": true,
+      "filas": 4500
+    },
+    {
+      "prueba": "perdida_coherente_con_epocas",
+      "aprobada": true
+    },
+    {
+      "prueba": "perdida_finita_positiva",
+      "aprobada": true
+    },
+    {
+      "prueba": "perdida_final_registrada",
+      "aprobada": true
+    },
+    {
+      "prueba": "advertencias_de_convergencia_registradas",
+      "aprobada": true,
+      "advertencias": 15,
+      "epocas": [
+        300
+      ],
+      "nota": "Las 15 corridas agotan 300 épocas con ConvergenceWarning; se informa, no se corrige."
+    },
+    {
+      "prueba": "parametros_por_arquitectura",
+      "aprobada": true,
+      "parametros": {
+        "Lineal": [
+          55
+        ],
+        "MLP16": [
+          897
+        ],
+        "RBF16": [
+          17
+        ]
+      },
+      "coordenadas_centros": {
+        "Lineal": [
+          0
+        ],
+        "MLP16": [
+          0
+        ],
+        "RBF16": [
+          864
+        ]
+      }
+    },
+    {
+      "prueba": "lineal_coincide_con_p1",
+      "aprobada": true,
+      "max_abs_diff_metricas": 0.0,
+      "max_abs_diff_score_semilla_17": 0.0,
+      "mismas_filas_y_orden": true
+    }
+  ],
+  "comparacion_manuscrito": {
+    "cifras": 61,
+    "coinciden": 61,
+    "max_abs_diferencia": 4.669443157734321e-05,
+    "nota": "Informativo. Las cifras declaradas provienen del manuscrito; esta comparación no ajusta nada."
+  }
+}

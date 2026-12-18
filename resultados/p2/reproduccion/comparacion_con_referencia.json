@@ -1,0 +1,12 @@
+{
+  "corridas_comparadas": 15,
+  "max_abs_diff_metricas": 0.0,
+  "mismas_filas_y_orden": true,
+  "max_abs_diff_score": 0.0,
+  "predicciones_distintas": 0,
+  "max_abs_diff_perdida": 0.0,
+  "tiempos_s": {
+    "a": 20.740829679000058,
+    "b": 20.367669353999986
+  }
+}
