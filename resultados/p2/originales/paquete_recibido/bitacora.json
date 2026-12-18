@@ -1,0 +1,31 @@
+{
+  "source": "https://archive.ics.uci.edu/static/public/697/data.csv",
+  "sha256_normalized_csv": "4b15c8e0b1fc9ea1e7994caaff47db72c07e0049bf9e47758aa53c2fc7fd6376",
+  "n_train": 2654,
+  "n_validation": 885,
+  "n_test_reserved": 885,
+  "prevalence_validation": 0.32090395480225986,
+  "features": [
+    "Application order",
+    "Previous qualification (grade)",
+    "Admission grade",
+    "Course",
+    "Previous qualification",
+    "Daytime/evening attendance",
+    "Application mode"
+  ],
+  "seeds": [
+    17,
+    23,
+    41,
+    59,
+    71
+  ],
+  "split_seed": 2026,
+  "python": "3.13.18",
+  "sklearn": "1.8.0",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "smoke": false
+}
