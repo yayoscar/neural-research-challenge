@@ -48,3 +48,14 @@ python -c "import sys; sys.path.insert(0, 'src'); import baseline as B; d = B.lo
 El resultado de esta comprobación en la ejecución de referencia está en `resultados/p1/reproduccion/bitacora.json` (`sha256_matches_registered`) y en `documentacion/informe_reproducibilidad.md`.
 
 Los identificadores de fila (`row_id`) son posiciones 0…4423 en el orden del CSV; no se agregan identificadores personales.
+
+## Uso en P2 (v2.1-rc1)
+
+P2 usa exactamente el mismo archivo, las mismas siete variables, la misma etiqueta y las particiones congeladas de P1 (`resultados/p1/particiones_congeladas.csv`). `src/p2_experimento.py` recalcula el SHA-256 normalizado antes de entrenar:
+
+* si coincide, ejecuta las 15 corridas;
+* si no coincide, **se detiene** con `IntegrityError` y no escribe resultados. El hash esperado no se modifica.
+
+Solo con `PERMITIR_PRACTICA_PROVISIONAL = True` en el notebook (o `--permitir-provisional` en la línea de comandos) se permite practicar con un CSV distinto. En ese caso las salidas van a `resultados/p2/provisional/`, que Git ignora, y la bitácora las marca como `"provisional": true`. Esos resultados nunca son evidencia.
+
+Copia usada en la reconstrucción de P2 (2026-12-18): el mismo `data.csv` que el equipo aportó para P1, con SHA-256 normalizado coincidente (`sha256_matches_registered: true` en `resultados/p2/reconstruccion/bitacora.json`).
