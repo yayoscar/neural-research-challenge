@@ -1,0 +1,51 @@
+name: Reproducibilidad P1-P3
+
+# Ejecuta las pruebas automáticas con las versiones fijadas en requirements.txt.
+# Descarga UCI 697 de la fuente oficial; si el hash normalizado no coincide, las pruebas fallan.
+# Esta verificación automática NO sustituye la reproducción independiente por un integrante del equipo.
+
+on:
+  push:
+    branches: [p3]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      ejecutar_notebooks:
+        description: "Ejecutar también los notebooks P1, P2 y P3 de inicio a fin"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # historial completo: la prueba de congelamiento compara commits
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.18"
+          cache: pip
+      - name: Instalar dependencias fijadas
+        run: python -m pip install -r requirements.txt
+      - name: Descargar UCI 697
+        run: |
+          mkdir -p data
+          curl -fsSL -o data/data.csv https://archive.ics.uci.edu/static/public/697/data.csv
+      - name: Verificar hash normalizado
+        run: python scripts/verificar_hashes.py
+      - name: Pruebas automáticas
+        env:
+          DSC409_RUN_NOTEBOOK: ${{ inputs.ejecutar_notebooks && '1' || '0' }}
+        run: python -m pytest -v tests
+      - name: Reproducir P3 y comparar con la evidencia versionada
+        run: python src/p3_validacion.py --out resultados/p3/nueva_ejecucion --referencia resultados/p3
+      - name: Conservar la comparación
+        uses: actions/upload-artifact@v4
+        with:
+          name: comparacion-p3
+          path: resultados/p3/nueva_ejecucion/comparacion_con_referencia.json
