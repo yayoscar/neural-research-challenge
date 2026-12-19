@@ -37,6 +37,6 @@ Registro cronológico. Horas en UTC del 2026-12-19. Trabajo realizado por un asi
 | Incidencia | Tratamiento |
 |---|---|
 | Diferencia de 1.1e-16 entre las puntuaciones de validación de P3 y las de P2 | Error de redondeo de coma flotante; las métricas coinciden exactamente |
-| Ninguna otra | — |
+| Las figuras PDF no se subieron en la primera publicación porque `.gitignore` de P1 excluye `*.pdf`; la prueba de figuras falló en GitHub Actions | Se añadió la excepción `!figuras/p3/*.pdf` y se subieron los nueve PDF |
 
 No hubo cambios de código entre el commit de congelamiento y la evaluación oficial. Las únicas modificaciones posteriores a `src/` son `p3_figuras.py` (presentación) y nuevas pruebas.

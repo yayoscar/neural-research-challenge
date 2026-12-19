@@ -43,3 +43,5 @@ Thumbs.db
 # P3: ejecuciones nuevas y ensayo con validación (no son evidencia)
 resultados/p3/nueva_ejecucion/
 resultados/p3/ensayo/
+# Figuras vectoriales de P3 para el artículo (excepción a *.pdf)
+!figuras/p3/*.pdf
