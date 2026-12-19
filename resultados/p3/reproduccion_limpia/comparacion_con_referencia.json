@@ -1,0 +1,12 @@
+{
+  "corridas": 15,
+  "max_abs_diff_metricas": 0.0,
+  "max_abs_diff_score": 0.0,
+  "predicciones_distintas": 0,
+  "max_abs_diff_contraste": 0.0,
+  "tiempo_entrenamiento_total_s": {
+    "a": 16.52702467100005,
+    "b": 16.229620933999968
+  },
+  "max_abs_diff_sensibilidad_AP": 0.0
+}
