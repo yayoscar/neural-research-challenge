@@ -1,0 +1,4 @@
+contraste,tipo,referencia,propuesto,semilla_modelo,AP_referencia,AP_propuesto,delta_observado,ic95_inferior,ic95_superior,media_bootstrap,proporcion_delta_menor_o_igual_0,remuestreos,semilla_bootstrap,umbral_practico,criterio_favorable_cumplido,clasificacion_hipotesis
+primario_MLP16_menos_Lineal,confirmatorio,Lineal,MLP16,17,0.541520134082922,0.5321047980826349,-0.0094153360002871,-0.0400674158570029,0.02026876935125506,-0.009355930824113748,0.7415,2000,2027,0.02,False,inconclusa
+exploratorio_RBF16_menos_Lineal,exploratorio,Lineal,RBF16,17,0.541520134082922,0.4772906030546032,-0.0642295310283188,-0.10703763917456327,-0.018318657805946468,-0.06397968062849987,0.9975,2000,2027,,,
+exploratorio_RBF16_menos_MLP16,exploratorio,MLP16,RBF16,17,0.5321047980826349,0.4772906030546032,-0.0548141950280317,-0.10261995667938249,-0.0069425868806962335,-0.05462374980438613,0.9845,2000,2027,,,
