@@ -1,4 +1,4 @@
-# DSC409 P1 y P2 — dependencias verificadas (Python 3.13.18, Linux x86_64, solo CPU).
+# DSC409 P1, P2 y P3 — dependencias verificadas (Python 3.13.18, Linux x86_64, solo CPU).
 # P1: las bibliotecas científicas coinciden con la bitácora de la ejecución del equipo
 # en Colab (NumPy 2.4.6, pandas 2.2.3, scikit-learn 1.8.0). El notebook original de
 # P1 fijaba NumPy 2.3.5; se conserva 2.4.6 porque es la versión registrada en la
@@ -10,6 +10,8 @@ scikit-learn==1.8.0
 scipy==1.18.1
 matplotlib==3.10.8
 threadpoolctl==3.8.0
+# P3: lectura de config/p3_config.yaml (también llega como dependencia de Jupyter)
+pyyaml==6.0.5
 # Ejecución del notebook y pruebas
 jupyter==1.1.1
 ipykernel==7.4.0

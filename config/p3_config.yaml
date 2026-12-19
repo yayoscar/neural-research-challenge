@@ -1,0 +1,92 @@
+# DSC409 P3 — Configuración experimental CONGELADA antes de acceder a la prueba reservada.
+# Equipo 007 · Universidad del Sur · Doctorado en Sistemas Computacionales · Seminario de Redes Neuronales.
+# Este archivo se fija en el commit de congelamiento de la rama p3 (ver documentacion/p3/protocolo_congelado.md).
+# src/p3_validacion.py lo lee, comprueba que coincide con las constantes de P1/P2 y se detiene si no.
+# Cualquier cambio posterior debe registrarse en documentacion/p3/bitacora_experimental.md con fecha, motivo e impacto.
+
+version: "3.0.0"
+fecha_congelamiento_utc: "2026-12-19"
+estado_aprobacion: "protocolo candidato; aprobación del equipo y del docente no registrada"
+
+origen:
+  p1: "rama main, v1.0-rc1 (etiqueta no publicada), línea base reproducida"
+  p2: "rama p2, commit 5d2f013, v2.1-rc1 (etiqueta no publicada); código y resultados reconstruidos con IA el 2026-12-18"
+
+hipotesis:
+  pregunta: "¿En qué medida MLP16 supera a la neurona logística (Lineal) en AP para identificar abandono con siete variables de matrícula?"
+  delta: "AP(MLP16) - AP(Lineal) en la prueba reservada"
+  h0: "delta <= 0"
+  h1: "delta > 0"
+  modelo_referencia: Lineal
+  modelo_propuesto: MLP16
+  semilla_contraste_primario: 17
+  umbral_practico: 0.02
+  criterio_favorable: "delta observado >= 0.02 y limite inferior del IC bootstrap pareado 95 % > 0"
+  clasificacion_resultado:
+    respaldada: "se cumple el criterio favorable"
+    refutada: "limite superior del IC bootstrap pareado 95 % < 0 (los datos favorecen a Lineal frente a cualquier mejora de MLP16)"
+    inconclusa: "ninguno de los dos casos anteriores; no se afirma superioridad ni equivalencia"
+  nota: "La clasificación respaldada/refutada/inconclusa se añade en P3 por encargo del equipo, antes de abrir la prueba. No cambia el criterio de P1: fuera de 'respaldada' no se afirma superioridad práctica, y no rechazar H0 no prueba equivalencia."
+
+bootstrap:
+  remuestreos: 2000
+  semilla: 2027
+  pareado: true
+  estratificado_por: "etiqueta binaria (Dropout = 1)"
+  intervalo: "percentil 2.5 - 97.5"
+
+datos:
+  conjunto: "UCI 697 Predict Students' Dropout and Academic Success (CC BY 4.0, doi:10.24432/C5MC89)"
+  sha256_normalizado: "4b15c8e0b1fc9ea1e7994caaff47db72c07e0049bf9e47758aa53c2fc7fd6376"
+  registros: 4424
+  etiqueta_positiva: Dropout
+  variables_numericas: ["Application order", "Previous qualification (grade)", "Admission grade"]
+  variables_categoricas: ["Course", "Previous qualification", "Daytime/evening attendance", "Application mode"]
+  preprocesamiento: "StandardScaler (numéricas) + OneHotEncoder(handle_unknown='ignore') (categóricas), ajustados solo con entrenamiento dentro del Pipeline; 54 entradas"
+
+particiones:
+  archivo: "resultados/p1/particiones_congeladas.csv"
+  sha256_archivo: "55c4cf06316dc5e2ae59b3e951fc160561b903c350b850fb930362b3ec438523"
+  semilla: 2026
+  tamanos: {train: 2654, validation: 885, test_reserved: 885}
+  entrenamiento_final: "solo las 2654 filas de entrenamiento, en el orden de P1 (no se reentrena con entrenamiento + validación)"
+
+modelos:
+  Lineal: {papel: "referencia (C0)", capas_ocultas: [], parametros: 55}
+  MLP16: {papel: "propuesto, contraste primario (C1)", capas_ocultas: [16], activacion: tanh, parametros: 897}
+  RBF16: {papel: "exploratorio (C2), no sustituye a MLP16", centros: 16, kmeans_n_init: 10, kmeans_max_iter: 300, sigma: "mediana de distancias positivas entre pares de centros", parametros_supervisados: 17, coordenadas_centros: 864}
+
+entrenamiento:
+  solver: adam
+  learning_rate_init: 0.001
+  alpha: 0.001
+  batch_size: 64
+  max_iter: 300
+  tol: 1.0e-5
+  n_iter_no_change: 20
+  early_stopping: false
+  hilos_por_ajuste: 1
+
+semillas: [17, 23, 41, 59, 71]
+ejecuciones_por_modelo: 5
+
+metricas:
+  principal: "AP (sklearn.metrics.average_precision_score, puntuaciones continuas)"
+  secundarias: ["AUC-ROC", "accuracy", "precision", "recall", "F1", "TN", "FP", "FN", "TP", "tiempo de entrenamiento", "tiempo de inferencia"]
+  umbral_clasificacion: 0.5
+  desviacion_estandar: "muestral (ddof = 1)"
+
+analisis_robustez:
+  nota: "Separado de la evaluación principal. Ningún resultado se usa para elegir modelo, umbral ni hiperparámetros."
+  ruido_numerico_de: [0.05, 0.10, 0.20, 0.50]
+  ruido_repeticiones: 10
+  perturbacion_categorica_prob: [0.05, 0.10, 0.20]
+  fracciones_entrenamiento: [0.50, 0.75]
+  max_iter_alternativo: 600
+  umbrales_descriptivos: [0.3, 0.4, 0.5]
+  semilla_perturbaciones: 2027
+
+entorno:
+  python: "3.13.18"
+  dependencias: "requirements.txt (numpy 2.4.6, pandas 2.2.3, scikit-learn 1.8.0, scipy 1.18.1, matplotlib 3.10.8, threadpoolctl 3.8.0, pyyaml 6.0.5)"
+  hardware: "CPU x86_64, sin GPU"

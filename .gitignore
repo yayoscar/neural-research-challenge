@@ -39,3 +39,7 @@ insumos/
 Thumbs.db
 .vscode/
 .idea/
+
+# P3: ejecuciones nuevas y ensayo con validación (no son evidencia)
+resultados/p3/nueva_ejecucion/
+resultados/p3/ensayo/
